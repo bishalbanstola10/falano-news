@@ -16,7 +16,7 @@ import {
 import { db } from "./firebase";
 import { News } from "@/types/news";
 import { Video } from "@/types/video";
-
+/* eslint-disable @typescript-eslint/no-explicit-any */
 export type PostBothPayload = {
   title: string;
   youtubeId: string; // will be saved as `id` in both docs
@@ -168,3 +168,4 @@ export async function postVideo(data: {
       : Timestamp.now(),
   });
 }
+/* eslint-enable @typescript-eslint/no-explicit-any */

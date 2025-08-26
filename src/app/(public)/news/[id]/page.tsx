@@ -50,10 +50,8 @@ export default async function NewsDetailPage({ params }: Props) {
 
         <div className="prose prose-neutral mt-6 dark:prose-invert">
           {article.description?.map((para, i) => (
-            <div>
-              <p className="text-xl" key={i}>
-                {para}
-              </p>
+            <div key={i}>
+              <p className="text-xl">{para}</p>
               <br />
             </div>
           ))}

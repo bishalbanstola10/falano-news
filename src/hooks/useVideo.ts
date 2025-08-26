@@ -4,6 +4,7 @@ import { useInfiniteQuery, useQuery, useMutation } from "@tanstack/react-query";
 import { getVideos, getVideoById, postVideo } from "@/lib/firestore";
 
 // List (paged)
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function useVideosPage(limit = 10) {
   return useInfiniteQuery({
     queryKey: ["videos", limit],

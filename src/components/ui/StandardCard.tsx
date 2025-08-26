@@ -58,7 +58,7 @@ export default function StandardCard({
             </p>
           )}
           {runtime && (
-            <p className="text-xs text-muted-foreground"> {runtime} minutes</p>
+            <p className="text-xs text-muted-foreground"> {runtime} मिनेट</p>
           )}
         </div>
 

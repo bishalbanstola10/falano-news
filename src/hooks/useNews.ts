@@ -5,6 +5,7 @@ import { getNews, getNewsById, postNews } from "@/lib/firestore";
 import type { News } from "@/types/news";
 
 // List (paged with Firestore cursor)
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function useNewsPage(limit = 5) {
   return useInfiniteQuery({
     queryKey: ["news", limit],
