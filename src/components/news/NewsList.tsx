@@ -15,7 +15,7 @@ export default function NewsList({ pageSize = 6 }: { pageSize?: number }) {
     isFetchingNextPage,
   } = useNewsPage(pageSize);
 
-  if (isLoading) return <p>Loading news…</p>;
+  if (isLoading) return <p>कृपया पर्खनुहोस्…</p>;
   if (isError) return <p>Failed to load news.</p>;
 
   const items: News[] = data?.pages.flatMap((p) => p.items) ?? [];

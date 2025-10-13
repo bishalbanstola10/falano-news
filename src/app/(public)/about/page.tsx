@@ -1,9 +1,15 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
-import Spacer from "@/components/ui/Spacer";
+import { motion, Variants, useScroll, useTransform } from "framer-motion";
+import React, { useRef } from "react";
 
-// Shared gradient backgrounds (no images)
+// A simple Spacer component placeholder
+const Spacer = ({ size }: { size: "xl" }) => {
+  const height = size === "xl" ? "h-24" : "h-12";
+  return <div className={height} />;
+};
+
+// Shared gradient backgrounds
 const GRADIENTS = [
   "bg-[radial-gradient(90%_80%_at_50%_20%,#1f2937_0%,#0b1220_60%,#0b1220_100%)]",
   "bg-[radial-gradient(90%_80%_at_50%_20%,#0f172a_0%,#111827_65%,#0b1220_100%)]",
@@ -11,35 +17,31 @@ const GRADIENTS = [
   "bg-[radial-gradient(90%_80%_at_50%_20%,#0b1220_0%,#0f172a_55%,#1f2937_100%)]",
 ];
 
-// Scroll-triggered variants
-const bgVariants: Variants = {
-  hidden: { opacity: 0, scale: 1.1, filter: "blur(6px)" },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    filter: "blur(0px)",
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+// --- VARIANTS FOR DRAMATIC TEXT ENTRY ---
 
-const textVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
+// 1. Text Container (staggered delay after background)
+const textContainerVariants: Variants = {
+  hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    y: 0,
     transition: {
-      duration: 0.7,
-      ease: [0.22, 1, 0.36, 1],
-      // small stagger between heading and paragraph
-      staggerChildren: 0.08,
+      delay: 0.3, // Delay for text to appear
+      staggerChildren: 0.15,
     },
   },
 };
 
+// 2. Individual Text Lines (quick entry)
 const lineVariants: Variants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: "easeOut" },
+  },
 };
+
+// --- BLOCK COMPONENT WITH PARALLAX ---
 
 function Block({
   title,
@@ -50,36 +52,60 @@ function Block({
   subtitle: string;
   gradient: string;
 }) {
+  // 1. Create a ref to track the component's position
+  const targetRef = useRef(null);
+
+  // 2. useScroll tracks the scroll progress of the target element
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+    offset: ["start end", "end start"], // Start tracking when bottom of viewport hits top of element, end when top of viewport hits bottom of element
+  });
+
+  // 3. useTransform maps the scroll progress (0 to 1) to a motion value
+  // Here, we move the background vertically from -25% to 25%
+  const y = useTransform(scrollYProgress, [0, 1], ["-25%", "25%"]);
+
   return (
-    <section className="relative h-[70vh] min-h-[420px] overflow-hidden rounded-xl">
-      {/* Background enters when section hits viewport */}
+    <section
+      ref={targetRef}
+      className="relative h-[70vh] min-h-[420px] overflow-hidden rounded-2xl shadow-2xl"
+    >
+      {/* Background with parallax motion */}
       <motion.div
-        className={`absolute -inset-10 ${gradient}`}
-        variants={bgVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ amount: 0.35, once: true }}
+        style={{ y }} // Apply the parallax transformation here
+        className={`absolute -inset-20 ${gradient}`} // Increased inset for movement
         aria-hidden
       />
-      <div className="absolute inset-0 bg-black/30" aria-hidden />
 
-      {/* Foreground content */}
+      {/* Dark overlay for contrast */}
+      <div
+        className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+        aria-hidden
+      />
+
+      {/* Foreground content with staggered entry */}
       <div className="relative z-10 flex h-full items-center">
         <div className="mx-auto w-[80%] px-6">
           <motion.div
             className="max-w-3xl text-white"
-            variants={textVariants}
+            variants={textContainerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ amount: 0.45, once: true }}
+            viewport={{ amount: 0.5, once: true }}
           >
+            {/* Title */}
             <motion.h2
-              className="text-3xl font-bold md:text-4xl"
+              className="text-3xl font-bold tracking-tight md:text-5xl"
               variants={lineVariants}
             >
               {title}
             </motion.h2>
-            <motion.p className="mt-3 text-white/90" variants={lineVariants}>
+
+            {/* Subtitle */}
+            <motion.p
+              className="mt-5 text-xl text-white/90"
+              variants={lineVariants}
+            >
               {subtitle}
             </motion.p>
           </motion.div>
@@ -89,12 +115,14 @@ function Block({
   );
 }
 
+// --- EXPORT COMPONENT (AboutPage) ---
+
 export default function AboutPage() {
   return (
-    <div className="space-y-12">
+    <div className="space-y-16 py-10">
       {/* Intro */}
       <section className="mx-auto w-[80%] px-4">
-        <h1 className="text-3xl font-bold md:text-4xl text-center">
+        <h1 className="text-center text-4xl font-extrabold text-black-800 md:text-5xl">
           हाम्राबारे
         </h1>
       </section>
@@ -123,8 +151,7 @@ export default function AboutPage() {
         gradient={GRADIENTS[3]}
       />
 
-      <Spacer size="md" />
-      <Spacer size="md" />
+      <Spacer size="xl" />
     </div>
   );
 }

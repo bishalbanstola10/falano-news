@@ -32,7 +32,7 @@ export default function Header() {
               className="h-16 w-16"
               priority
             />
-            <span className="text-xl font-bold text-gray-900">फलानो न्युज</span>
+            <span className="text-xl font-bold text-gray-900">Falano News</span>
           </Link>
 
           {/* Desktop nav */}

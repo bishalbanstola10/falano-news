@@ -5,7 +5,39 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="relative flex flex-row items-center justify-center isolate bg-neutral-900 text-white h-screen md:mb-24 overflow-hidden">
+    <section className="relative flex h-screen items-center justify-center isolate overflow-hidden bg-neutral-900 text-white md:mb-16">
+      {/* Background Blobs Container */}
+      <div className="absolute inset-0 -z-10">
+        {/* First Blob */}
+        <motion.div
+          animate={{
+            x: ["-20%", "20%", "-20%"],
+            y: ["-20%", "30%", "-20%"],
+          }}
+          transition={{
+            duration: 25,
+            ease: "easeInOut",
+            repeat: Infinity,
+          }}
+          className="absolute left-[10%] top-[10%] h-[300px] w-[300px] rounded-full bg-purple-500/30 blur-3xl"
+        />
+        {/* Second Blob */}
+        <motion.div
+          animate={{
+            x: ["20%", "-30%", "20%"],
+            y: ["30%", "-10%", "30%"],
+          }}
+          transition={{
+            duration: 30,
+            ease: "easeInOut",
+            repeat: Infinity,
+            delay: 5,
+          }}
+          className="absolute bottom-[10%] right-[10%] h-[400px] w-[400px] rounded-full bg-blue-500/30 blur-3xl"
+        />
+      </div>
+
+      {/* Your Centered Content */}
       <div className="mx-auto px-4 py-16 text-center">
         {/* Heading */}
         <motion.h1
@@ -22,7 +54,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
-          className="mt-4 max-w-2xl mx-auto text-neutral-200 text-2xl"
+          className="mx-auto mt-4 max-w-2xl text-2xl text-neutral-200"
         >
           फलानो न्युजले भ्रष्टाचार, ढिलासुस्ति, अनियमितता र राष्ट्रिय सराेकारका
           बिषयहरुमा खराे बहस गर्दै आईरहेकाे छ।
@@ -33,29 +65,21 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.6 }}
-          className="mt-6 flex gap-4 justify-center"
+          className="mt-6 flex justify-center gap-4"
         >
           <Link
             href="/news"
-            className="inline-flex items-center rounded-md bg-white px-4 py-2 text-sm font-semibold text-neutral-900 hover:opacity-90"
+            className="inline-flex items-center rounded-md bg-white px-4 py-2 text-sm font-semibold text-neutral-900 hover:opacity-90 !cursor-pointer"
           >
             समाचार
           </Link>
           <Link
             href="/videos"
-            className="inline-flex items-center rounded-md border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10"
+            className="inline-flex items-center rounded-md border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 !cursor-pointer"
           >
             भिडियो
           </Link>
         </motion.div>
-
-        {/* Floating decorative circle in background (optional) */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.2, scale: [1, 1.1, 1] }}
-          transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 h-[500px] w-[500px] rounded-full bg-white/10 blur-3xl"
-        />
       </div>
     </section>
   );
