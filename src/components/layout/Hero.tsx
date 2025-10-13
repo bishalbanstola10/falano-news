@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="relative flex h-screen items-center justify-center isolate overflow-hidden bg-neutral-900 text-white md:mb-24">
+    <section className="relative flex items-center justify-center isolate overflow-hidden bg-neutral-900 text-white h-[85vh] md:h-screen md:mb-24">
       {/* Background Blobs Container 
         👇 ADD THE NEW CLASSES HERE 
       */}
@@ -58,8 +58,8 @@ export default function Hero() {
           transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
           className="mx-auto mt-4 max-w-2xl text-2xl text-neutral-200"
         >
-          फलानो न्युजले भ्रष्टाचार, ढिलासुस्ति, अनियमितता र राष्ट्रिय सराेकारका
-          बिषयहरुमा खराे बहस गर्दै आईरहेकाे छ।
+          फलानो न्युजमा स्वागत छ। फलानो न्युजले भ्रष्टाचार, ढिलासुस्ती,
+          अनियमितता र राष्ट्रिय सरोकारका विषयहरूमा खरो बहस गर्दै आइरहेको छ।
         </motion.p>
 
         {/* Buttons */}

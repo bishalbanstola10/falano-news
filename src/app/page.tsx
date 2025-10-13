@@ -96,7 +96,7 @@ export default async function HomePage() {
       <Spacer size={"md"} />
       {/* ===== ABOUT ===== */}
       <section>
-        <div className="flex flex-col md:flex-row justify-center bg-blue-300 lg:bg-white items-center mx-auto md:w-[90%] px-4 h-150 border-8">
+        <div className="flex flex-col md:flex-row justify-center bg-red-300 lg:bg-white items-center mx-auto md:w-[90%] px-4 h-150 border-8">
           {/* Image on the left (hidden on small screens) */}
           <div className="hidden md:flex w-1/2 justify-center items-center p-4">
             <img
@@ -155,7 +155,7 @@ export default async function HomePage() {
               <div className="lg:absolute bottom-0 left-0 right-0 p-6 text-white bg-blue-500">
                 <h4 className="mb-3 text-3xl font-bold">{latestVideo.title}</h4>
                 <button className="inline-flex items-center rounded bg-white px-4 py-2 text-lg font-semibold text-black transition hover:bg-gray-200">
-                  ▶हेर्नुहोस्
+                  हेर्नुहोस्
                 </button>
               </div>
             </Link>
