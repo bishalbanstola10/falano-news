@@ -5,9 +5,11 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="relative flex h-screen items-center justify-center isolate overflow-hidden bg-neutral-900 text-white md:mb-16">
-      {/* Background Blobs Container */}
-      <div className="absolute inset-0 -z-10">
+    <section className="relative flex h-screen items-center justify-center isolate overflow-hidden bg-neutral-900 text-white md:mb-24">
+      {/* Background Blobs Container 
+        👇 ADD THE NEW CLASSES HERE 
+      */}
+      <div className="absolute inset-0 -z-10 hidden md:block">
         {/* First Blob */}
         <motion.div
           animate={{
@@ -37,7 +39,7 @@ export default function Hero() {
         />
       </div>
 
-      {/* Your Centered Content */}
+      {/* Your Centered Content (no changes below) */}
       <div className="mx-auto px-4 py-16 text-center">
         {/* Heading */}
         <motion.h1
